@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#003637"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="ERGOEXPRESS"/>
-<link rel="icon" type="image/png" href="img/recopilaci_n_de_datos_higiene_ocupacional_page_1.png"/>
-<title>ERGOEXPRESS - Auditoría Higiénica y LOPCYMAT</title>
+<meta name="apple-mobile-web-app-title" content="ERGOX 2.0 Móvil"/>
+<link rel="icon" type="image/png" href="img/ergoexpress_logo_circular.png"/>
+<title>ERGOEXPRESS 2.0 Móvil — Evaluación Ergonómica y LOPCYMAT</title>
 <!-- Manifest inyectado dinámicamente si no es file:/// para evitar error CORS -->
 <script>
 if (window.location.protocol.startsWith('http')) {
@@ -19,7 +19,7 @@ if (window.location.protocol.startsWith('http')) {
   document.head.appendChild(link);
 }
 </script>
-<link rel="apple-touch-icon" href="img/recopilaci_n_de_datos_higiene_ocupacional_page_1.png"/>
+<link rel="apple-touch-icon" href="img/ergoexpress_logo_circular.png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -153,8 +153,15 @@ tailwind.config = {
 :root { --app-header-h: 57px; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important; }
-.view-screen { display: none; }
+.view-screen { display: none; max-width: 100vw; overflow-x: clip; }
 .view-screen.active { display: block; }
+html, body { max-width: 100%; overflow-x: clip; }
+canvas[id^="acta-sig-"], #modal-canvas-expanded, #huella-touch-zone {
+  touch-action: none !important;
+  -ms-touch-action: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
 
 /* Safe areas (notch, barra de gestos Android/iOS) */
 header { padding-top: max(.5rem, env(safe-area-inset-top, 0px)) !important;
@@ -329,38 +336,45 @@ nav.fixed.bottom-0 a.nav-item span:last-child { max-width: 100%; overflow: hidde
 </head>
 <body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen pb-24 selection:bg-secondary-container selection:text-on-secondary-container">
 
-<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between gap-2 px-3 py-2 w-full sticky top-0 z-40">
-  <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-    <img alt="ERGOEXPRESS C.A. Logo Oficial" class="shrink-0 h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-full shadow-sm border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUhf6tk2PngVKA0Vypu0AyHC2-bNtZ_ClvCjCufMa9ykqy9gRYrGPlra8yUquZhyksBLsrIa3XCA4IwD4ueFsvZ4ApiE6ViFUrHoCAGGPd2KqZG1AH1EH5JRK1Bq7S2WRWhUe63qm51ETfjuwrKR1MKlcBHuwMtaC34NHZDuPncQywECqe8aq1iXU24NiPieEUlq5Txi7BkGEoNbhY7GeiITxSmf1ChNhkXRqobrTYHkFVrfc5D0UBNfA0uJlr2Xd71w" onerror="this.src='img/recopilaci_n_de_datos_higiene_ocupacional_page_1.png'"/>
-    <div class="flex flex-col min-w-0">
-      <span class="min-[400px]:truncate text-[14px] min-[400px]:text-[15px] sm:text-headline-sm font-headline-sm font-bold tracking-tight text-primary dark:text-inverse-primary leading-tight">ERGOEXPRESS, C.A.</span>
-      <span class="hidden min-[400px]:block truncate font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant font-medium">RIF: J-50251246-2 • LOPCYMAT • v4.2 INPSASEL</span>
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 w-full sticky top-0 z-40">
+  <div class="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+    <img alt="ERGOEXPRESS 2.0 Logo" class="shrink-0 h-8 w-8 sm:h-10 sm:w-10 object-contain rounded-full shadow-sm border border-outline-variant bg-[#003637]" src="img/ergoexpress_logo_circular.png"/>
+    <div class="flex flex-col min-w-0 overflow-hidden">
+      <span class="truncate text-[13px] sm:text-headline-sm font-headline-sm font-bold tracking-tight text-primary dark:text-inverse-primary leading-tight">ERGOEXPRESS 2.0</span>
+      <span class="truncate text-[10px] sm:text-label-sm text-on-surface-variant dark:text-outline-variant font-medium">Móvil Offline ↔ Excel</span>
     </div>
   </div>
   <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-    <button type="button" id="btn-theme-cycle" onclick="cycleThemeMode()" class="sm:hidden p-1 rounded-lg text-primary border border-outline-variant bg-surface-container active:scale-95" title="Cambiar tema" aria-label="Cambiar tema"><span class="material-symbols-outlined text-[20px]" id="theme-cycle-icon">light_mode</span></button>
-    <div class="hidden sm:flex items-center bg-surface-container rounded-lg p-0.5 border border-outline-variant mr-1">
+    <button type="button" onclick="openErgoxBridgeModal()" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#006064] text-white hover:bg-[#004448] font-label-sm text-[11px] sm:text-xs font-bold transition-all active:scale-95 shadow-xs" title="Exportar paquete 1-clic para ERGOEXPRESS 2.0 Desktop">
+      <span class="material-symbols-outlined text-[16px]">sync_alt</span>
+      <span class="hidden md:inline">A ERGOX PC</span>
+    </button>
+    <button type="button" onclick="openExpedientesModal()" class="flex items-center gap-1 p-1.5 sm:px-2 sm:py-1 rounded-lg text-primary bg-surface-container hover:bg-surface-container-high border border-outline-variant font-label-sm text-xs font-bold transition-all active:scale-95" title="Expedientes en dispositivo y Catálogos Excel">
+      <span class="material-symbols-outlined text-[16px]">folder_open</span>
+      <span class="hidden lg:inline">Expedientes</span>
+    </button>
+    <button type="button" id="btn-theme-cycle" onclick="cycleThemeMode()" class="sm:hidden p-1.5 rounded-lg text-primary border border-outline-variant bg-surface-container active:scale-95" title="Cambiar tema" aria-label="Cambiar tema"><span class="material-symbols-outlined text-[16px]" id="theme-cycle-icon">light_mode</span></button>
+    <div class="hidden sm:flex items-center bg-surface-container rounded-lg p-0.5 border border-outline-variant">
       <button class="p-1 rounded text-primary hover:bg-surface-container-lowest transition-colors" onclick="setThemeMode('light')" title="Modo Claro" type="button"><span class="material-symbols-outlined text-[16px]">light_mode</span></button>
       <button class="p-1 rounded text-outline hover:bg-surface-container-lowest transition-colors" onclick="setThemeMode('medium')" title="Modo Medio" type="button"><span class="material-symbols-outlined text-[16px]">contrast</span></button>
       <button class="p-1 rounded text-outline hover:bg-surface-container-lowest transition-colors" onclick="setThemeMode('dark')" title="Modo Oscuro" type="button"><span class="material-symbols-outlined text-[16px]">dark_mode</span></button>
     </div>
-    <div class="flex items-center gap-1 px-0.5 sm:px-2 py-1 sm:bg-surface-container rounded-full sm:border border-outline-variant" title="Estado de sincronización">
+    <div class="hidden sm:flex items-center gap-1 px-2 py-1 bg-surface-container rounded-full border border-outline-variant" title="Estado de sincronización">
       <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-      <span class="hidden sm:inline font-label-sm text-label-sm text-primary font-semibold" id="status-online-text">Sheets Conectado</span>
+      <span class="font-label-sm text-label-sm text-primary font-semibold" id="status-online-text">Sheets Conectado</span>
     </div>
-    
-      <button type="button" onclick="confirmarReinicioEvaluacion()" class="flex items-center gap-1 px-2 py-1 rounded-lg text-error hover:bg-error-container/20 border border-error/40 font-label-sm text-xs font-bold transition-all active:scale-95" title="Iniciar Nueva Evaluación (Borrar formulario para comenzar de cero)">
-        <span class="material-symbols-outlined text-[18px]">restart_alt</span>
-        <span class="hidden sm:inline">Nueva Eval.</span>
-      </button>
-      <button type="button" onclick="cargarDatosEjemploDemo()" class="hidden md:flex items-center gap-1 px-2 py-1 rounded-lg text-secondary hover:bg-secondary-container/20 border border-outline-variant font-label-sm text-xs font-semibold transition-all active:scale-95" title="Cargar datos de ejemplo para pruebas o demostración">
-        <span class="material-symbols-outlined text-[18px]">science</span>
-        <span>Demo</span>
-      </button>
-      <button class="p-1 rounded text-secondary hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-95" onclick="openSheetsConfig()" title="Configuración Google Sheets & Multiusuario" type="button">
-        <span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
-      </button>
-      <button class="p-1 rounded text-primary dark:text-inverse-primary hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-95" onclick="showGlobalSync()" title="Sincronizado con la nube" type="button"><span class="material-symbols-outlined text-[20px]" data-icon="cloud_done" style="font-variation-settings: 'FILL' 1;">cloud_done</span></button>
+    <button type="button" onclick="confirmarReinicioEvaluacion()" class="flex items-center gap-1 p-1.5 sm:px-2 sm:py-1 rounded-lg text-error hover:bg-error-container/20 border border-error/40 font-label-sm text-xs font-bold transition-all active:scale-95" title="Iniciar Nueva Evaluación">
+      <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+      <span class="hidden md:inline">Nueva Eval.</span>
+    </button>
+    <button type="button" onclick="cargarDatosEjemploDemo()" class="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg text-secondary hover:bg-secondary-container/20 border border-outline-variant font-label-sm text-xs font-semibold transition-all active:scale-95" title="Cargar datos de ejemplo para pruebas o demostración">
+      <span class="material-symbols-outlined text-[16px]">science</span>
+      <span>Demo</span>
+    </button>
+    <button class="p-1.5 rounded text-secondary hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-95" onclick="openSheetsConfig()" title="Configuración Google Sheets & Multiusuario" type="button">
+      <span class="material-symbols-outlined text-[18px]" data-icon="settings">settings</span>
+    </button>
+    <button class="hidden sm:inline-flex p-1 rounded text-primary dark:text-inverse-primary hover:bg-surface-container transition-colors active:scale-95" onclick="showGlobalSync()" title="Sincronizado con la nube" type="button"><span class="material-symbols-outlined text-[18px]" data-icon="cloud_done" style="font-variation-settings: 'FILL' 1;">cloud_done</span></button>
   </div>
 </header>
 
@@ -446,6 +460,49 @@ nav.fixed.bottom-0 a.nav-item span:last-child { max-width: 100%; overflow: hidde
     <div class="lg:col-span-4">
       <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wide">Jornada / Turnos / Sistema de rotación y tiempos</label>
       <textarea id="empresa-jornada" class="w-full p-2 bg-surface-bright border border-outline-variant rounded font-body-sm text-body-sm text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-all" rows="2" placeholder="Describa el horario de trabajo, descansos, pausas activas y sistema de rotación"></textarea>
+    </div>
+    <!-- Ficha Maestra Extendida ERGOEXPRESS.xlsm -->
+    <div class="lg:col-span-4 pt-2 border-t border-outline-variant/60">
+      <details class="group">
+        <summary class="cursor-pointer text-xs font-bold text-primary flex items-center justify-between select-none py-1">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base">corporate_fare</span>
+            <span>Ficha Completa para Base de Datos EMPRESAS (ERGOEXPRESS 2.0) — Dirección, Centro, Contacto</span>
+          </span>
+          <span class="text-[11px] text-secondary group-open:hidden">Expandir ▾</span>
+          <span class="text-[11px] text-secondary hidden group-open:inline">Ocultar ▴</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3">
+          <div class="lg:col-span-2">
+            <label class="block font-label-sm text-[11px] text-on-surface-variant mb-1 uppercase">Dirección Fiscal</label>
+            <input id="empresa-direccion" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Dirección fiscal completa"/>
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block font-label-sm text-[11px] text-on-surface-variant mb-1 uppercase">Dirección del Centro de Trabajo</label>
+            <input id="empresa-centro" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Planta / Sucursal evaluada"/>
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] text-on-surface-variant mb-1 uppercase">Provincia / Estado</label>
+            <input id="empresa-estado" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Ej: Carabobo"/>
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] text-on-surface-variant mb-1 uppercase">Teléfonos</label>
+            <input id="empresa-telefono" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Ej: +58 424-0000000"/>
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] text-on-surface-variant mb-1 uppercase">Correo Electrónico</label>
+            <input id="empresa-correo" type="email" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="contacto@empresa.com"/>
+          </div>
+          <div>
+            <label class="block font-label-sm text-[11px] text-on-surface-variant mb-1 uppercase">Persona Contacto / Cargo</label>
+            <input id="empresa-contacto" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Nombre del enlace SST/RRHH"/>
+          </div>
+          <div class="lg:col-span-4">
+            <label class="block font-label-sm text-[11px] text-on-surface-variant mb-1 uppercase">Actividad Productiva Principal</label>
+            <input id="empresa-act-prod" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Ej: Elaboración de soluciones de limpieza y desinfección"/>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -1305,6 +1362,258 @@ nav.fixed.bottom-0 a.nav-item span:last-child { max-width: 100%; overflow: hidde
 </div>
 </div>
 
+  </main>
+</div>
+
+
+<div id="view-ergonomia" class="view-screen">
+  <section class="bg-surface-container-low dark:bg-inverse-surface border-b border-outline-variant px-4 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+        <span class="material-symbols-outlined text-primary text-base">accessibility_new</span>
+        <span>MÓDULO 2B • CARACTERIZACIÓN DEL PUESTO, ERGONOMÍA (REBA/MMC) Y FOTOS</span>
+      </div>
+      <button type="button" onclick="openErgoxBridgeModal()" class="flex items-center gap-1.5 bg-[#006064] text-white px-3 py-1.5 rounded text-xs font-bold hover:bg-[#004448] active:scale-95 transition-all shadow-sm">
+        <span class="material-symbols-outlined text-sm">sync_alt</span>
+        <span>Enviar a ERGOEXPRESS 2.0</span>
+      </button>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 flex-1 flex flex-col gap-5">
+    <div class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant p-4 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">E1</span>
+          <div>
+            <h2 class="font-title-md text-title-md text-primary dark:text-inverse-primary font-bold">CARACTERIZACIÓN TÉCNICA DEL PUESTO (COMPATIBLE DATOS PUESTO.xlsm)</h2>
+            <p class="text-[11px] text-on-surface-variant">Campos conectados directamente con PORTADA, DATOS PUESTO, CONCLUSIONES y módulos evaluativos de ERGOEXPRESS 2.0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Área / Departamento</label>
+          <input id="ergo-departamento" list="dl-ergox-departamentos" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs font-semibold" placeholder="Ej: Producción / Almacén"/>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Puesto de Trabajo</label>
+          <input id="ergo-puesto-nombre" list="dl-ergox-puestos" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs font-semibold" placeholder="Nombre del puesto"/>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Cargo</label>
+          <input id="ergo-cargo" list="dl-ergox-cargos" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs font-semibold" placeholder="Cargo oficial"/>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Tarea / Actividad</label>
+          <input id="ergo-tarea" list="dl-ergox-tareas" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Tarea evaluada"/>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Cód. Detalle Gráfico</label>
+          <input id="ergo-detalle-codigo" type="text" class="w-full h-9 px-2.5 bg-surface-bright border border-outline-variant rounded text-xs font-mono" placeholder="Ej: ENV-L03-01"/>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Descripción General del Proceso de Trabajo o Productivo</label>
+          <textarea id="ergo-proceso" rows="2" class="w-full p-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="¿Qué se fabrica/procesa y en qué etapas participa el puesto?"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Objetos de Trabajo (Materia Prima / Productos / Cargas)</label>
+          <textarea id="ergo-objetos" rows="2" class="w-full p-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Cajas, sacos, piezas, materiales, dimensiones o pesos manipulados..."></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Medios de Trabajo (Máquinas, Equipos, Herramientas y EPP)</label>
+          <textarea id="ergo-medios" rows="2" class="w-full p-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Mesas, montacargas, transpaletas, herramientas manuales, EPP utilizado..."></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Secuencia de Actividades (Paso a Paso en Campo)</label>
+          <textarea id="ergo-secuencia" rows="2" class="w-full p-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="1. Recepción... 2. Manipulación... 3. Traslado o estiba..."></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Procesos Peligrosos Identificados</label>
+          <textarea id="ergo-peligrosos" rows="2" class="w-full p-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Posturas forzadas, sobrecarga física, bipedestación prolongada, calor, ruido..."></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Procesos Positivos y Mejoras Sugeridas</label>
+          <textarea id="ergo-positivos" rows="2" class="w-full p-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Rotación, ayudas mecánicas existentes, medidas preventivas recomendadas..."></textarea>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-outline-variant/60">
+        <label class="block text-[11px] font-bold text-primary mb-2 uppercase">Módulos ERGOEXPRESS 2.0 recomendados para este puesto:</label>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer"><input type="checkbox" name="ergo-familias" value="REBA / RULA / OWAS" checked class="rounded text-primary"> Posturas (REBA / RULA / OWAS)</label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer"><input type="checkbox" name="ergo-familias" value="NIOSH / MMC VZLA / MAC" class="rounded text-primary"> Manejo Cargas (NIOSH / MMC / MAC)</label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer"><input type="checkbox" name="ergo-familias" value="OCRA / JSI / HAL" class="rounded text-primary"> Repetitividad (OCRA / JSI / HAL)</label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer"><input type="checkbox" name="ergo-familias" value="ROSA / OFICINAS PVD" class="rounded text-primary"> Oficina / PVD (ROSA)</label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer"><input type="checkbox" name="ergo-familias" value="EVAL HIG OCUP" checked class="rounded text-primary"> Higiene / Microclima</label>
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer"><input type="checkbox" name="ergo-familias" value="PSICOSOCIAL / YOSHITAKE" class="rounded text-primary"> Psicosocial / Fatiga</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant p-4 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded bg-secondary text-white flex items-center justify-center font-bold text-xs">E2</span>
+          <div>
+            <h2 class="font-title-md text-title-md text-primary dark:text-inverse-primary font-bold">VALORACIÓN RÁPIDA REBA &amp; MANEJO DE CARGAS EN CAMPO</h2>
+            <p class="text-[11px] text-on-surface-variant">Algoritmo exacto de Tablas A, B y C de REBA.xlsm + parámetros NIOSH para precargar Excel</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-xl border border-outline-variant">
+          <div class="text-center pr-2 border-r border-outline-variant">
+            <span class="block text-[9px] font-bold uppercase text-outline">Puntaje REBA</span>
+            <span id="ergo-reba-score-val" class="text-xl font-black text-primary leading-none">2</span>
+          </div>
+          <div>
+            <span id="ergo-reba-risk-badge" class="px-3 py-1 rounded-full text-xs font-extrabold border bg-lime-100 text-lime-800 border-lime-300">BAJO (Nivel 1)</span>
+            <div id="ergo-reba-subscores" class="text-[10px] font-mono text-on-surface-variant mt-1">Grupo A: 2 · Grupo B: 2 · Tabla C: 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+          <span class="font-bold text-primary uppercase block">1. Tronco &amp; Cuello (Grupo A)</span>
+          <label class="block font-semibold text-on-surface-variant">Tronco</label>
+          <select id="ergo-reba-tronco" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="1">1 - Erguido (0°)</option>
+            <option value="2" selected>2 - Flexión/extensión 0-20°</option>
+            <option value="3">3 - Flexión 20-60° o Ext. >20°</option>
+            <option value="4">4 - Flexión pronunciada >60°</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-[11px]"><input id="ergo-reba-tronco-mod" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Torsión o inclinación lateral (+1)</label>
+
+          <label class="block font-semibold text-on-surface-variant pt-1">Cuello</label>
+          <select id="ergo-reba-cuello" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="1" selected>1 - Flexión 0-20°</option>
+            <option value="2">2 - Flexión >20° o Extensión</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-[11px]"><input id="ergo-reba-cuello-mod" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Torsión / inclinación cuello (+1)</label>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+          <span class="font-bold text-primary uppercase block">2. Piernas &amp; Carga (Grupo A)</span>
+          <label class="block font-semibold text-on-surface-variant">Apoyo de Piernas</label>
+          <select id="ergo-reba-piernas" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="1" selected>1 - Soporte bilateral / sentado</option>
+            <option value="2">2 - Soporte unilateral / inestable</option>
+          </select>
+          <select id="ergo-reba-piernas-flex" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="0" selected>+0 Sin flexión pronunciada de rodilla</option>
+            <option value="1">+1 Flexión rodillas 30-60°</option>
+            <option value="2">+2 Flexión rodillas >60°</option>
+          </select>
+          <label class="block font-semibold text-on-surface-variant pt-1">Carga / Fuerza</label>
+          <select id="ergo-reba-carga" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="0" selected>0 - Menor a 5 kg</option>
+            <option value="1">+1 - Entre 5 y 10 kg</option>
+            <option value="2">+2 - Mayor a 10 kg</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-[11px]"><input id="ergo-reba-brusca" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Aplicación brusca/rápida (+1)</label>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+          <span class="font-bold text-primary uppercase block">3. Brazos, Antebrazo y Muñeca (B)</span>
+          <label class="block font-semibold text-on-surface-variant">Brazo</label>
+          <select id="ergo-reba-brazo" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="1">1 - 0° a 20° flex/ext</option>
+            <option value="2" selected>2 - 20-45° flexión o >20° ext.</option>
+            <option value="3">3 - 45° a 90° flexión</option>
+            <option value="4">4 - Mayor a 90° flexión</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-[11px]"><input id="ergo-reba-brazo-mod" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Hombro elevado / abducido (+1)</label>
+
+          <label class="block font-semibold text-on-surface-variant pt-1">Antebrazo y Muñeca</label>
+          <select id="ergo-reba-antebrazo" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="1" selected>Antebrazo: 1 (60° a 100°)</option>
+            <option value="2">Antebrazo: 2 (<60° o >100°)</option>
+          </select>
+          <select id="ergo-reba-muneca" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="1" selected>Muñeca: 1 (0-15°)</option>
+            <option value="2">Muñeca: 2 (>15°)</option>
+          </select>
+          <label class="inline-flex items-center gap-1.5 text-[11px]"><input id="ergo-reba-muneca-mod" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Desviación/torsión muñeca (+1)</label>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+          <span class="font-bold text-primary uppercase block">4. Agarre, Actividad y Cargas</span>
+          <label class="block font-semibold text-on-surface-variant">Calidad de Agarre</label>
+          <select id="ergo-reba-agarre" onchange="ErgoxBridge.calcRebaLive()" class="w-full h-9 px-2 rounded border border-outline-variant bg-surface-bright text-xs">
+            <option value="0" selected>0 - Bueno (ases cómodas)</option>
+            <option value="1">+1 - Regular (aceptable)</option>
+            <option value="2">+2 - Malo (no aceptable)</option>
+            <option value="3">+3 - Inaceptable / inseguro</option>
+          </select>
+          <div class="space-y-1 pt-1 text-[11px]">
+            <label class="flex items-center gap-1.5"><input id="ergo-reba-act-est" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Partes estáticas >1 min (+1)</label>
+            <label class="flex items-center gap-1.5"><input id="ergo-reba-act-rep" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Movimientos repetitivos >4x/min (+1)</label>
+            <label class="flex items-center gap-1.5"><input id="ergo-reba-act-cam" type="checkbox" onchange="ErgoxBridge.calcRebaLive()"> Cambios rápidos postura / base inestable (+1)</label>
+          </div>
+          <div class="p-2 rounded bg-surface-container border border-outline-variant text-[11px]">
+            <span class="font-bold text-primary block">Intervención REBA:</span>
+            <span id="ergo-reba-accion" class="text-on-surface-variant">Puede ser necesaria la actuación.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 border-t border-outline-variant/60 text-xs">
+        <div>
+          <label class="block text-[10px] font-bold text-on-surface-variant uppercase mb-1">Peso Carga (Kg)</label>
+          <input id="ergo-mmc-peso" type="number" step="0.1" class="w-full h-9 px-2 bg-surface-bright border border-outline-variant rounded font-mono" placeholder="Ej: 18.5"/>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-on-surface-variant uppercase mb-1">Dist. Horizontal H (cm)</label>
+          <input id="ergo-mmc-h" type="number" class="w-full h-9 px-2 bg-surface-bright border border-outline-variant rounded font-mono" placeholder="Ej: 35"/>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-on-surface-variant uppercase mb-1">Alt. Origen V (cm)</label>
+          <input id="ergo-mmc-vo" type="number" class="w-full h-9 px-2 bg-surface-bright border border-outline-variant rounded font-mono" placeholder="Ej: 45"/>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-on-surface-variant uppercase mb-1">Alt. Destino V (cm)</label>
+          <input id="ergo-mmc-vd" type="number" class="w-full h-9 px-2 bg-surface-bright border border-outline-variant rounded font-mono" placeholder="Ej: 110"/>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-on-surface-variant uppercase mb-1">Frec. (lev/min)</label>
+          <input id="ergo-mmc-freq" type="number" step="0.1" class="w-full h-9 px-2 bg-surface-bright border border-outline-variant rounded font-mono" placeholder="Ej: 2"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold text-on-surface-variant mb-1 uppercase">Observaciones Ergonómicas y Biomecánicas de Campo</label>
+        <textarea id="ergo-notas" rows="2" class="w-full p-2.5 bg-surface-bright border border-outline-variant rounded text-xs" placeholder="Notas clave para el análisis en REBA / NIOSH / CONCLUSIONES..."></textarea>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-outline-variant p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">E3</span>
+          <div>
+            <h2 class="font-title-md text-title-md text-primary dark:text-inverse-primary font-bold">EVIDENCIA FOTOGRÁFICA DEL PUESTO (FOTOS → PORTADA Y DATOS PUESTO)</h2>
+            <p class="text-[11px] text-on-surface-variant">Las fotos se comprimen automáticamente y se envían al importar en ERGOEXPRESS 2.0 Desktop</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="file" id="ergo-fotos-input" accept="image/*" capture="environment" multiple class="hidden" onchange="onErgoFotosSelected(this)"/>
+          <input type="file" id="ergo-galeria-input" accept="image/*" multiple class="hidden" onchange="onErgoFotosSelected(this)"/>
+          <button type="button" onclick="document.getElementById('ergo-fotos-input').click()" class="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold flex items-center gap-1.5 active:scale-95 shadow-xs">
+            <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+            <span>Tomar Foto</span>
+          </button>
+          <button type="button" onclick="document.getElementById('ergo-galeria-input').click()" class="px-3 py-1.5 rounded-lg bg-surface-container border border-outline-variant text-primary text-xs font-bold flex items-center gap-1.5 active:scale-95">
+            <span class="material-symbols-outlined text-[16px]">add_photo_alternate</span>
+            <span>Galería</span>
+          </button>
+        </div>
+      </div>
+      <div id="ergo-fotos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </div>
   </main>
 </div>
 
@@ -6806,11 +7115,15 @@ T3 (Carlos Luis Valera - V-16.782.304): Refiere esfuerzo físico elevado al esti
 <span class="material-symbols-outlined text-xl">picture_as_pdf</span>
         Generar y Descargar Reporte PDF del Acta Oficial LOPCYMAT
       </button>
+<button type="button" onclick="openErgoxBridgeModal()" class="w-full h-11 bg-[#006064] text-white rounded font-label-lg text-label-lg hover:bg-[#004448] active:scale-95 transition-transform flex items-center justify-center gap-2 shadow font-bold">
+<span class="material-symbols-outlined text-xl">sync_alt</span>
+        Llevar Datos, Fotos y Acta Firmada a ERGOEXPRESS 2.0 (PC)
+      </button>
 <!-- Secondary Batch Exports Split -->
 <div class="grid grid-cols-2 gap-2">
-<button type="button" onclick="exportToExcel()" class="h-10 border border-outline-variant bg-surface hover:bg-surface-container text-on-surface rounded font-label-md text-label-md flex items-center justify-center gap-1.5 font-semibold active:scale-95 transition-transform">
-<span class="material-symbols-outlined text-green-700 text-base">table_view</span>
-          Exportar Excel (.xlsx)
+<button type="button" onclick="downloadActaPngDirect()" class="h-10 border border-outline-variant bg-surface hover:bg-surface-container text-on-surface rounded font-label-md text-label-md flex items-center justify-center gap-1.5 font-semibold active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-secondary text-base">image</span>
+          Acta Imagen (.png)
         </button>
 <button type="button" onclick="openEmailModal()" id="btn-open-email-modal" class="h-10 border border-outline-variant bg-surface hover:bg-surface-container text-on-surface rounded font-label-md text-label-md flex items-center justify-center gap-1.5 font-semibold active:scale-95 transition-transform">
 <span class="material-symbols-outlined text-primary text-base">share</span>
@@ -7002,7 +7315,8 @@ T3 (Carlos Luis Valera - V-16.782.304): Refiere esfuerzo físico elevado al esti
 
 <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-1 py-1.5 h-16 safe-area-bottom bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-lg">
   <a id="nav-tab-empresa" onclick="navigateTo('empresa'); return false;" class="nav-item flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary-fixed-dim dark:text-on-primary-fixed rounded-xl px-2 py-1 cursor-pointer active:scale-95 transition-transform" href="#empresa"><span class="material-symbols-outlined text-[20px]" data-icon="domain" style="font-variation-settings: 'FILL' 1;">domain</span><span class="font-label-sm text-label-sm font-bold">Empresa</span></a>
-  <a id="nav-tab-colaboradores" onclick="navigateTo('colaboradores'); return false;" class="nav-item flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 cursor-pointer hover:text-primary transition-colors active:scale-95" href="#colaboradores"><span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span><span class="font-label-sm text-label-sm">Colaboradores</span></a>
+  <a id="nav-tab-colaboradores" onclick="navigateTo('colaboradores'); return false;" class="nav-item flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-1.5 py-1 cursor-pointer hover:text-primary transition-colors active:scale-95" href="#colaboradores"><span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span><span class="font-label-sm text-label-sm">Colab.</span></a>
+  <a id="nav-tab-ergonomia" onclick="navigateTo('ergonomia'); return false;" class="nav-item flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-1.5 py-1 cursor-pointer hover:text-primary transition-colors active:scale-95" href="#ergonomia"><span class="material-symbols-outlined text-[20px]" data-icon="accessibility_new">accessibility_new</span><span class="font-label-sm text-label-sm">Ergo</span></a>
   <a id="nav-tab-encuesta" onclick="navigateTo('encuesta'); return false;" class="nav-item flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 cursor-pointer hover:text-primary transition-colors active:scale-95" href="#encuesta"><span class="material-symbols-outlined text-[20px]" data-icon="checklist">checklist</span><span class="font-label-sm text-label-sm">Encuesta</span></a>
   <a id="nav-tab-mediciones" onclick="navigateTo('mediciones'); return false;" class="nav-item flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 cursor-pointer hover:text-primary transition-colors active:scale-95" href="#mediciones"><span class="material-symbols-outlined text-[20px]" data-icon="speed">speed</span><span class="font-label-sm text-label-sm">Mediciones</span></a>
   <a id="nav-tab-firmas" onclick="navigateTo('firmas'); return false;" class="nav-item flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-2 py-1 cursor-pointer hover:text-primary transition-colors active:scale-95" href="#firmas"><span class="material-symbols-outlined text-[20px]" data-icon="draw">draw</span><span class="font-label-sm text-label-sm">Firmas</span></a>
@@ -7011,7 +7325,7 @@ T3 (Carlos Luis Valera - V-16.782.304): Refiere esfuerzo físico elevado al esti
 <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
 
 <script>
-const routes = ["empresa", "colaboradores", "encuesta", "mediciones", "firmas"];
+const routes = ["empresa", "colaboradores", "ergonomia", "encuesta", "mediciones", "firmas"];
 
 function navigateTo(route) {
   if (!routes.includes(route)) route = "empresa";
@@ -7681,7 +7995,7 @@ function collectFormData() {
       const ced = cedEl ? cedEl.value.trim() : "";
       const rol = rolEl ? rolEl.value : "Trabajador(a)";
       const status = statusEl ? statusEl.innerText.trim() : "Pendiente";
-      const sigData = (canvasEl && isCanvasSigned(canvasEl)) ? canvasEl.toDataURL() : "";
+      const sigData = (typeof getCanvasSignatureData === "function" ? getCanvasSignatureData("acta-sig-" + r) : "") || "";
 
       if (status.includes("Conforme") || sigData.length > 0) firmadosCount++;
 
@@ -9453,7 +9767,7 @@ async function exportToPdf(action = 'download') {
     // Fallback: abrir ventana para imprimir/guardar como PDF
     const printWin = window.open('', '_blank');
     if (printWin) {
-      printWin.document.write('<!DOCTYPE html><html><head><title>' + encodeURIComponent(filename) + '</title></head><body>' + container.innerHTML + '</body></html>');
+      printWin.document.write('<!DOCTYPE html><html><head><title>' + encodeURIComponent(filename) + '</title></head><body>' + container.innerHTML + '<\/body><\/html>');
       printWin.document.close();
       printWin.focus();
       printWin.print();
@@ -13092,7 +13406,8 @@ window.MobileFieldMode = (function() {
     list.querySelectorAll('.btn-m-huella').forEach(b => {
       b.addEventListener('click', () => {
         const r = parseInt(b.dataset.row);
-        if (typeof triggerHuellaCamera === 'function') triggerHuellaCamera(r);
+        if (typeof openHuellaModal === 'function') openHuellaModal(r);
+        else if (typeof triggerHuellaCamera === 'function') triggerHuellaCamera(r);
       });
     });
   }
@@ -13223,5 +13538,167 @@ if (document.readyState === 'loading') {
   </div>
 </div>
 
+
+<!-- DATALISTS MAESTROS DESDE ERGOEXPRESS.xlsm -->
+<datalist id="dl-ergox-empresas"></datalist>
+<datalist id="dl-ergox-departamentos"></datalist>
+<datalist id="dl-ergox-puestos"></datalist>
+<datalist id="dl-ergox-cargos"></datalist>
+<datalist id="dl-ergox-tareas"></datalist>
+<datalist id="dl-ergox-trabajadores"></datalist>
+
+<!-- MODAL HUELLA DACTILAR PARA TABLETS Y TELÉFONOS -->
+<div id="modal-huella-tablet" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-3">
+  <div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant rounded-2xl max-w-md w-full p-4 shadow-2xl space-y-3.5 max-h-[92dvh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-2.5">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-secondary text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-xl">fingerprint</span>
+        </div>
+        <div>
+          <h3 class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary">Captura de Huella Dactilar</h3>
+          <p id="modal-huella-subtitulo" class="text-[11px] font-mono text-on-surface-variant">Pulgar Derecho — Art. 62 LOPCYMAT</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeHuellaModal()" class="p-1 rounded-lg text-outline hover:text-on-surface">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+      <div id="huella-touch-zone" class="rounded-2xl border-2 border-dashed border-secondary bg-surface-container-low p-4 flex flex-col items-center justify-center text-center cursor-pointer select-none min-h-[168px] transition-all">
+        <span class="material-symbols-outlined text-5xl text-secondary mb-1">fingerprint</span>
+        <span class="text-xs font-extrabold text-primary">PAD TÁCTIL TABLET / MÓVIL</span>
+        <span class="text-[10px] text-on-surface-variant mt-0.5">Mantenga apoyado su pulgar derecho 0.6s aquí</span>
+        <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-3">
+          <div id="huella-progress-bar" class="h-full bg-secondary transition-all duration-150" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-outline-variant bg-white p-3 flex flex-col items-center justify-center min-h-[168px]">
+        <span class="text-[10px] font-bold uppercase text-outline mb-1">Estampa Dactilar PNG</span>
+        <img id="huella-modal-preview" src="" alt="Vista huella" class="hidden max-h-[115px] object-contain border border-outline-variant/50 rounded"/>
+        <span id="huella-pad-status" class="text-[10px] text-center text-on-surface-variant mt-2 leading-tight">Esperando captura biométrica o macro...</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 pt-1">
+      <button type="button" onclick="triggerModalWebAuthnOrTouch()" class="h-10 px-3 rounded-xl bg-secondary text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 shadow-xs">
+        <span class="material-symbols-outlined text-[16px]">verified_user</span>
+        <span>Sensor / Estampar</span>
+      </button>
+      <button type="button" onclick="triggerModalMacroCam()" class="h-10 px-3 rounded-xl bg-primary text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 shadow-xs">
+        <span class="material-symbols-outlined text-[16px]">photo_camera</span>
+        <span>Cámara Tinta Macro</span>
+      </button>
+    </div>
+
+    <div class="flex justify-end pt-2 border-t border-outline-variant">
+      <button type="button" onclick="closeHuellaModal()" class="px-4 py-2 rounded-xl bg-surface-container text-primary text-xs font-bold hover:bg-surface-container-high">
+        Listo / Cerrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PUENTE 1-CLIC: MÓVIL -> ERGOEXPRESS 2.0 DESKTOP -->
+<div id="modal-ergox-bridge" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-3">
+  <div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-[#006064] text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-2xl">sync_alt</span>
+        </div>
+        <div>
+          <h3 class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary">Llevar Datos a ERGOEXPRESS 2.0 (PC)</h3>
+          <p class="text-[11px] text-on-surface-variant">Transfiere Empresa, Trabajadores, Ergonomía, Encuesta, Mediciones, Fotos y Acta firmada en 1 clic</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeErgoxBridgeModal()" class="p-1 rounded-lg text-outline hover:text-on-surface">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant text-xs space-y-1.5">
+      <div class="font-bold text-primary flex items-center gap-1"><span class="material-symbols-outlined text-sm">bolt</span> Paso rápido en campo → oficina:</div>
+      <p class="text-on-surface-variant leading-relaxed">
+        <b>1.</b> Presione <b>Descargar / Compartir Paquete .ergox.json</b> abajo (envíelo por WhatsApp/Drive/USB o guárdelo en su PC).<br/>
+        <b>2.</b> En su PC abra <b>ERGOEXPRESS.xlsm</b> (o cualquier libro evaluativo como <b>EVAL HIG OCUP.xlsm</b>) y pulse el botón <b>Móvil ↔ ERGOX</b> para inyectar todo automáticamente.
+      </p>
+    </div>
+
+    <div class="space-y-2.5">
+      <button type="button" onclick="exportPackageToErgox(false)" class="w-full h-11 px-4 rounded-xl bg-[#006064] hover:bg-[#004448] text-white text-xs font-extrabold flex items-center justify-center gap-2 active:scale-95 shadow">
+        <span class="material-symbols-outlined text-lg">download_for_offline</span>
+        <span>Descargar Paquete ERGOEXPRESS 2.0 (.ergox.json)</span>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" onclick="exportPackageToErgox(true)" class="h-10 px-3 rounded-xl bg-secondary text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 shadow-xs">
+          <span class="material-symbols-outlined text-[17px]">share</span>
+          <span>Compartir a PC / WhatsApp</span>
+        </button>
+        <button type="button" onclick="pushDataToSheets(true)" class="h-10 px-3 rounded-xl bg-primary text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 shadow-xs">
+          <span class="material-symbols-outlined text-[17px]">cloud_upload</span>
+          <span>Subir a Nube Google Sheets</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-outline-variant/60">
+        <button type="button" onclick="exportToExcel()" class="h-9 px-3 rounded-lg border border-outline-variant bg-surface text-xs font-bold text-on-surface flex items-center justify-center gap-1.5 hover:bg-surface-container">
+          <span class="material-symbols-outlined text-green-700 text-[16px]">table_chart</span>
+          <span>Excel Independiente (.xlsx)</span>
+        </button>
+        <button type="button" onclick="exportToPdf()" class="h-9 px-3 rounded-lg border border-outline-variant bg-surface text-xs font-bold text-on-surface flex items-center justify-center gap-1.5 hover:bg-surface-container">
+          <span class="material-symbols-outlined text-error text-[16px]">picture_as_pdf</span>
+          <span>Descargar Acta LOPCYMAT PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EXPEDIENTES OFFLINE Y CATÁLOGOS ERGOEXPRESS -->
+<div id="modal-expedientes-ergox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-3">
+  <div class="bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-2 border-b border-outline-variant pb-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-primary-container text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-xl">folder_shared</span>
+        </div>
+        <div>
+          <h3 class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary">Expedientes en Dispositivo y Catálogos Excel</h3>
+          <p class="text-[11px] text-on-surface-variant">Guarda múltiples puestos en campo y autocompleta desde ERGOEXPRESS.xlsm</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeExpedientesModal()" class="p-1 rounded-lg text-outline hover:text-on-surface">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant space-y-2">
+      <div class="text-xs font-bold text-primary">1. Importar Catálogos desde ERGOEXPRESS 2.0 Desktop:</div>
+      <p class="text-[11px] text-on-surface-variant">En Excel pulse <i>Móvil ↔ ERGOX → Exportar Catálogos</i> para obtener <code>ERGOEXPRESS_Catalogos_Movil.json</code> y cárguelo aquí:</p>
+      <input type="file" id="input-catalogos-json" accept=".json,application/json" class="hidden" onchange="onCatalogosJsonSelected(this)"/>
+      <button type="button" onclick="document.getElementById('input-catalogos-json').click()" class="px-3 py-1.5 rounded-lg bg-secondary text-white text-xs font-bold flex items-center gap-1.5 active:scale-95">
+        <span class="material-symbols-outlined text-[16px]">upload_file</span>
+        <span>Cargar Catálogo de Empresas y Trabajadores (.json)</span>
+      </button>
+    </div>
+
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-primary uppercase">2. Puestos Evaluados en Esta Tablet/Teléfono</span>
+        <button type="button" onclick="guardarExpedienteActualEnTablet()" class="px-2.5 py-1 rounded-lg bg-primary text-white text-[11px] font-bold flex items-center gap-1 active:scale-95">
+          <span class="material-symbols-outlined text-[14px]">save</span>
+          <span>Guardar Puesto Actual</span>
+        </button>
+      </div>
+      <div id="ergox-expedientes-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+    </div>
+  </div>
+</div>
+
+<script src="./assets/ergox_movil_v2.js"></script>
 </body>
 </html>

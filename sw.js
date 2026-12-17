@@ -1,19 +1,23 @@
-const CACHE_NAME = 'ergoexpress-pwa-v5';
+const CACHE_NAME = 'ergoexpress-movil-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './assets/ergox_movil_v2.js',
   './assets/html2pdf.bundle.min.js',
   './assets/xlsx.full.min.js',
   './assets/pdf.min.js',
   './assets/pdf.worker.min.js',
-  './assets/constancia_inpsasel_ejemplo.pdf'
+  './assets/constancia_inpsasel_ejemplo.pdf',
+  './img/ergoexpress_logo_circular.png'
 ];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.allSettled(ASSETS.map(url => cache.add(url)))
+    )
   );
 });
 
@@ -33,8 +37,6 @@ self.addEventListener('fetch', e => {
                  (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html'));
 
   if (isHtml) {
-    // Para navegación/HTML: NETWORK FIRST (obtiene siempre la versión más reciente en la nube)
-    // Con fallback a caché para trabajo 100% offline en campo
     e.respondWith(
       fetch(e.request)
         .then(networkRes => {
@@ -49,11 +51,9 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Para assets estáticos: CACHE FIRST con revalidación
   e.respondWith(
     caches.match(e.request).then(cachedRes => {
       if (cachedRes) {
-        // En segundo plano revalidar copia fresca
         fetch(e.request).then(networkRes => {
           if (networkRes && networkRes.status === 200) {
             caches.open(CACHE_NAME).then(cache => cache.put(e.request, networkRes));

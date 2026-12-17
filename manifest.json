@@ -1,21 +1,24 @@
 {
-  "name": "ERGOEXPRESS - Auditoría Higiénica y LOPCYMAT",
-  "short_name": "ERGOEXPRESS",
-  "description": "Sistema de Captura de Datos Ocupacionales, Higiénicos y Legales LOPCYMAT en Campo",
+  "name": "ERGOEXPRESS 2.0 Móvil — Campo SST y Ergonomía",
+  "short_name": "ERGOX 2.0 Móvil",
+  "description": "Aplicación PWA offline para recopilación ergonómica, higiene ocupacional, actas LOPCYMAT con firma y huella táctil y sincronización directa con ERGOEXPRESS 2.0.",
   "start_url": "./index.html",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#f8f9ff",
   "theme_color": "#003637",
   "icons": [
     {
-      "src": "img/recopilaci_n_de_datos_higiene_ocupacional_page_1.png",
+      "src": "img/ergoexpress_logo_circular.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "img/recopilaci_n_de_datos_higiene_ocupacional_page_1.png",
+      "src": "img/ergoexpress_logo_circular.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
